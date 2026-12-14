@@ -1,4 +1,5 @@
-# Salvar em: .github/workflows/arcade.yml (apague o snake.yml / workflow antigo da cobrinha)
+# Salvar em: .github/workflows/arcade.yml (substitui o atual)
+# Gera o hacker quebrando a senha (e o Galaga, se quiser voltar pra ele) na branch output.
 name: Arcade Contribution Graph
 on:
   schedule:
@@ -13,12 +14,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Gerar SVG do jogo
+      - uses: actions/checkout@v4
+
+      - name: Gerar Galaga
         uses: abozanona/pacman-contribution-graph@main
         with:
           github_user_name: ${{ github.repository_owner }}
-          # opções: pacman, breakout, galaga, puzzle-bobble, bomberman, minesweeper
           games: "galaga"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Gerar hacker quebrando a senha
+        run: node .github/hacker/generate.mjs ${{ github.repository_owner }} dist/hacker-contribution-graph.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # HACKER_PASSWORD: "c0mm1t_3v3ry_d4y"   # troque a senha que aparece no final
 
       - name: Publicar na branch output
         uses: crazy-max/ghaction-github-pages@v4
