@@ -1,0 +1,29 @@
+# Salvar em: .github/workflows/arcade.yml (apague o snake.yml / workflow antigo da cobrinha)
+name: Arcade Contribution Graph
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Gerar SVG do jogo
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          # opções: pacman, breakout, galaga, puzzle-bobble, bomberman, minesweeper
+          games: "galaga"
+
+      - name: Publicar na branch output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
