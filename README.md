@@ -70,11 +70,7 @@ instagram: instagram.com/viiczanes
  
 <br/><br/>
  
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ViiczZanes/ViiczZanes/output/galaga-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ViiczZanes/ViiczZanes/output/galaga-contribution-graph.svg">
-  <img alt="galaga contribution graph" width="100%" src="https://raw.githubusercontent.com/ViiczZanes/ViiczZanes/output/galaga-contribution-graph.svg">
-</picture>
+<img alt="hacker quebrando a senha do gráfico de contribuições" width="100%" src="https://raw.githubusercontent.com/ViiczZanes/ViiczZanes/output/hacker-contribution-graph.svg">
  
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7aa2f7,50:1a1b27,100:0d1117&height=100&section=footer"/>
  
